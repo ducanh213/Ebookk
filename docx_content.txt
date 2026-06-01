@@ -1,0 +1,681 @@
+
+ 
+LỜI CẢM ƠN
+Em đặc biệt xin bày tỏ lòng biết ơn sâu sắc đối với thầy Nguyễn Hùng Cường , giảng viên hướng dẫn của chúng em. Thầy đã dành rất nhiều thời gian và tâm huyết để hướng dẫn, chỉ bảo em trong suốt quá trình nghiên cứu và hoàn thiện chuyên đề. Sự tận tâm, chi tiết và sâu sắc trong những ý kiến đóng góp của Thầy đã giúp chúng em không chỉ giải quyết được các vấn đề khó khăn trong đề tài, mà còn định hướng lại phương pháp nghiên cứu, từ đó nâng cao chất lượng chuyên đề. Thầy luôn là nguồn động viên và truyền cảm hứng cho chúng em, giúp chúng em vượt qua những thử thách và hoàn thành bài chuyên đề một cách tốt nhất.
+Em xin chân thành cảm ơn!
+
+
+MỤC LỤC  
+  
+PHẦN 1: GIỚI THIỆU10 
+1.1. Mục đích của tài liệu10 
+1.1.1. Tính năng nổi bật của website10 
+1.1.2. Lý do chọn dự án10 
+1.2. Mục tiêu - Phạm vi10 
+1.2.1. Mục Tiêu10 
+1.2.2. Phạm vi11 
+1.3. Nguồn lực - Kế hoạch11 
+1.4. Phân tích và đặc tả nghiệp vụ13 
+1.4.1. Yêu cầu người dùng13 
+1.4.1.1. Yêu cầu đối với khách hàng chưa có tài khoản14 
+1.4.1.2. Yêu cầu đối với khách hàng đã có tài khoản14 
+1.4.2. Yêu cần hệ thống15 
+PHẦN 3: THIẾT KẾ17 
+3.1. Sơ đồ Entity-Relationship Diagram17 
+3.2. Sơ đồ Class Diagram17 
+3.3. Sơ đồ Activity18 
+3.3.1. Activity Đăng ký18 
+3.3.2. Activity Đăng nhập19 
+3.3.3. Activity Lấy lại mật khẩu20 
+3.3.4. Activity Tìm kiếm sản phẩm21 
+3.3.5. Activity Mua sản phẩm22 
+3.3.6. Activity Thêm mới sản phẩm23 
+3.3.7. Activity Cập nhật thông tin sản phẩm24 
+3.3.8. Activity Thay đổi trạng thái sản phẩm25 
+3.3.9. Activity Xử lý đơn hàng chờ từ hệ thống26 
+3.3.10. Activity Đơn hàng chờ giao hàng từ hệ thống27 
+3.3.11. Activity Thêm nhân viên mới28 
+3.3.12. Activity Cập nhật thông tin nhân viên29 
+3.3.13. Activity Thay đổi thông tin nhân viên30 
+3.4. Vẽ sơ đồ Use Case30 
+3.4.1. Sơ đồ Use Case tổng quát31 
+3.4.2. Sơ đồ Use Case đăng ký32 
+3.4.3. Sơ đồ Use Case Đăng nhập34 
+3.4.4. Sơ đồ Use Case Mua sản phẩm34 
+3.4.5. Sơ đồ Use Case Khách hàng quản lý giỏ hàng cá nhân36 
+3.4.7. Sơ đồ Use Case Khách hàng quản lý đơn hàng39 
+3.4.8. Sơ đồ Use Case Quản lý Khách hàng40 
+3.4.9. Sơ đồ Use Case Quản lý sản phẩm41 
+3.4.10. Sơ đồ Use Case Thống kê42 
+PHẦN 4: TỔNG KẾT42 
+4.1. Thời gian phát triển dự án42 
+4.2. Kết luận cho dự án43 
+4.3. Hướng phát triển trong tương lai43 
+PHẦN 5: PHỤ LỤC43 
+
+   
+  
+  
+MỤC LỤC ẢNH  
+Hình 1 : Sơ đồ phân rã chức năng ................................................................................. 13  Hình 2. Sơ đồ ERD ........................................................................................................ 17  
+Hình 3. Sơ đồ Class Diagram ........................................................................................ 17  
+Hình 4. Sơ đồ Activity Đăng ký .................................................................................... 18  
+Hình 5. Sơ đồ Activity Lấy lại mật khẩu ....................................................................... 20  
+Hình 6. Tìm kiếm sản phẩm .......................................................................................... 21  
+Hình 7. Sơ đồ Activity Mua sản phẩm .......................................................................... 22  
+Hình 8. Sơ đồ Activity Thêm mới sản phẩm ................................................................. 23  
+Hình 9. Sơ đồ Acivity Cập nhật thông tin sản phẩm ..................................................... 24  
+Hình 10. Sơ đồ Activity Trạng thái sản phẩm ............................................................... 25  
+Hình 11. Sơ đồ Activity Xử lý đơn hàng chờ từ hệ thống ............................................ 26  
+Hình 12.Sơ đồ Activity Đơn hàng chờ giao hàng từ hệ thống ...................................... 27  
+Hình 12. Sơ đồ Activity Thêm mới nhân viên .............................................................. 28  
+Hình 13. Sơ đồ Activity Cập nhật thông tin nhân viên ................................................. 29  
+Hình 14. Sơ đồ Activity  Thay đổi thông tin nhân viên ................................................ 30  
+Hình 15. Sơ đồ Use Case tổng quát ............................................................................... 32  
+Hình 16. Sơ đồ Use Case Đăng ký ................................................................................ 33  
+Hình 17. Sơ đồ Use Case Đăng nhập ............................................................................ 34  
+Hình 18. Sơ đồ Use Case Mua sản phẩm ...................................................................... 35  
+Hình 19. Sơ đồ Use Case quản lý giỏ hàng cá nhân ...................................................... 36  
+Hình 20. Sơ đồ Use Case Khách hàng quản lý thông tin cá nhân ................................. 37  
+Hình 21. Sơ đồ Use Case Khách ahfng quản lý đơn hàng ............................................ 39  
+Hình 22. Sơ đồ Use Case quả lý khách hàng ................................................................ 40  
+Hình 23. Sơ đồ Use Case Quản lý sản phẩm ................................................................. 41  
+Hình 24. Sơ đồ Use Case Thống kê............................................................................... 42  
+DANH MỤC BẢNG  
+  
+Bảng 1. Ký hiệu  mô hình Use Case .............................................................................. 31  
+  
+  
+  
+ 
+  
+GIẢNG VIÊN HƯỚNG DẪN  
+Họ và tên: Nguyễn Hùng Cường 
+Cơ quan công tác: Trường Đại học Thăng Long.  
+ Điện thoại:  Email: 
+Ý kiến nhận xét, đánh giá của cán bộ hướng dẫn:  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+………………………………………………………………………………  
+  
+Giáo viên hướng dẫn  
+(Ký và ghi rõ họ tên )  
+    
+TÓM TẮT NỘI DUNG DỰ ÁN  
+Dự án "Xây dựng website bán sách giáo khoa" là một nền tảng mua sách hoàn chỉnh, đặt mục tiêu tối ưu hóa trải nghiệm cho cả người mua và người bán. Với nhiều chức năng quan trọng và cần thiết, dự án này không chỉ giúp quản lý kinh doanh hiệu quả mà còn mang lại tính linh hoạt và thuận tiện trong việc mua sắm của khách hàng.  
+Phần mềm giúp quản lý hiệu quả các sản phẩm, khách hàng, đơn hàng và các hóa đơn một cách rất chi tiết và tỉ mỉ. Với thiết kế giao diện gần gũi, dễ dùng, bắt mắt thì dự án này mang lại cho khách hàng những trải nghiệm rất tuyệt vời khi mua. Ngoài ra, dự án cung cấp đủ các chức năng giúp cho việc mua sách trở nên tiện ích hơn. Với hệ thống thông tin thống kê chi tiết luôn giúp người quản lý nắm được các hoạt động kinh doanh đang diễn ra như thế nào.   
+Đối với khách hàng, mua sắm trên trang web hoàn toàn tiện lợi, linh hoạt và tiết kiệm thời gian hơn rất nhiều so với việc tìm và mua tại cửa hàng. Với trang web này, khách hàng có thể mua mọi lúc, mọi nơi với một điều kiện duy nhất “Điện thoại của bạn đang sử dụng mạng”. Khách hàng sẽ luôn được tri ân bằng các voucher khi đặt đơn hàng tối thiểu, chương trình khuyến mãi cho các dịp đặc biệt. Hơn thế nữa, khách hàng sẽ luôn được tư vấn, chăm sóc nhiệt tình từ hệ thống bán sách của dự án. 
+ 
+  
+   
+CHÚ GIẢI TÀI LIỆU  
+  
+  
+  
+STT  
+Thuật ngữ/Ký hiệu  
+Chú thích  
+1  
+Database  
+Là một tập hợp các dữ liệu có tổ chức được lưu trữ và truy cập điện tử hệ thống máy tính.  
+2  
+CSDL  
+Cơ sở dữ liệu.  
+3  
+Use Case  
+Mô tả sự tương tác đặc trưng giữa người dùng bên ngoài và hệ thống.  
+
+4  
+Class diagram  
+Biểu đồ lớp , là một biểu đồ cấu trúc tĩnh mô tả cấu trúc của hệ thống bằng cách hiển thị các lớp của hệ thống , các thuộc tính , hoạt động của chúng và mối quan hệ giữa các đối tượng .  
+5  
+Activity diagram  
+Biểu đồ hoạt động là một biểu đồ hành vi để mô tả các khía cạnh động của hệ thống.  
+6  
+Document  
+Tài liệu dự án, sử dụng trong quá trình xây dựng hệ thống.  
+7  
+ERD  
+Mô hình mối quan hệ thực thể.  
+8  
+UC-US  
+Use Case User  
+9  
+UC-AD  
+Use Case Admin  
+
+ PHẦN 1:  GIỚI THIỆU  
+1.1. Mục đích của tài liệu  
+Tài liệu đặc tả này được xây dựng nhằm cung cấp một hướng dẫn chi tiết và rõ ràng về các yêu cầu kỹ thuật và chức năng cho việc phát triển website bán sách giáo khoa .Tài liệu giúp đồng bộ thông tin giữa các bộ phận phát triển, thiết kế, kiểm thử và triển khai. Tài liệu đảm bảo rằng mọi thành viên đều có cùng nhận thức về mục tiêu và tiêu chuẩn của dự án.  
+1.1.1. Tính năng nổi bật của website  
+– Kho sách giáo khoa phong phú: Cung cấp đầy đủ các đầu sách giáo khoa từ lớp 
+1 đến lớp 12, các loại sách tham khảo và sách bài tập.  
+Dễ dàng tìm kiếm và truy cập: Giao diện người dùng thân thiện, hỗ trợ tìm kiếm nhanh chóng theo môn học, lớp học hoặc tên sách.  
+Bảo mật và quyền lợi người dùng: Chế độ bảo vệ bản quyền và khả năng lưu trữ các sách đã mua trên hệ thống giúp người dùng dễ dàng truy cập lại các tài liệu đã mua bất cứ khi nào.  
+1.1.2. Lý do chọn dự án  
+ Với sự phát triển mạnh mẽ của công nghệ và xu hướng hóa, người dùng luôn tìm kiếm những cách thức tiện lợi và hữu dụng nhất. Dự án website bán sách giáo khoa EBook đã hiểu và đáp ứng được nhu cầu này của khách hàng. Việc truy cập và tìm kiếm nhanh các đầu sách hiệu quả và nhanh chóng giúp các khách hàng tiết kiệm thời gian và tránh việc hết sách như khi đi mua sách truyền thống.  
+Dự án này không chỉ giúp người dùng tiếp cận tới các đầu sách nhanh hơn bằng cách tìm kiếm theo môn học, lớp học, tên sách mà còn tạo ra một hệ sinh thái bán hàng chuyên nghiệp và chất lượng.  
+1.2. Mục tiêu - Phạm vi  
+1.2.1. Mục Tiêu  
+Dự án xây dựng website bán sách giáo khoa hướng tới người dùng là học sinh, sinh viên và phụ huynh tại Việt Nam. Website cung cấp một nền tảng dễ dùng, thuận tiện để người dùng có thể tìm kiếm, đặt mua các loại sách giáo khoa từ các nhà xuất bản uy tín, đồng thời hỗ trợ việc thanh toán trực tiếp và giao hàng tận nơi.   
+Với mục tiêu mang lại sự tiện ích tối đa cho khách hàng, website có giao diện thân 
+thiện, dễ sử dụng và tích hợp các tính năng như tìm kiếm theo lớp, môn học và các loại 
+sách tham khảo tương ứng. Dự án tập trung vào việc tối ưu hóa trải nghiệm người 
+dùng, đảm bảo quá trình nhanh chóng, an toàn và hiệu quả, đáp ứng nhu cầu ngày càng cao của thị trường sách giáo khoa tại Việt Nam.   
+Về phía người quản lý, website hỗ trợ quản lý thống kê số lượng nhập xuất hàng tốt hơn. Quản lý các hóa đơn, doanh thu hàng ngày để người quản lý dễ dàng biết được lợi nhuận và điều chỉnh chính sách mua bán để đưa ra một chiến dịch kinh doanh hiệu quả nhất trong tương lai. Ngoài ra, hệ thống lưu trữ giúp dữ liệu và tìm kiếm dữ liệu nhanh chóng giúp chủ sở hữu dễ dàng hơn trong việc quản lý.  
+1.2.2. Phạm vi  
+“Website bán sách giáo khoa EBook” được xác định dựa trên các yếu tố về đối tượng người sử dụng là học sinh, sinh viên và phụ huynh với đầy đủ các đầu sách từ lớp 1 đến lớp 12, các loại sách tham khảo và sách bài tập.   
+Với tính năng đặt hàng trực tuyến và ship hàng tận nơi, website nhằm tiết kiệm chi phí đi lại và thời gian cho khách hàng. Nhằm mang lại những cuốn sách chất lượng và trải nghiệm tuyệt vời khi mua sách, website có đầy đủ các tính năng cần thiết và dịch vụ hỗ trợ, chăm sóc khách hàng một cách tốt nhất.  
+1.3. Nguồn lực - Kế hoạch    
+Phương pháp phát triển phần mềm  
+Agile Scrum  
+Lý do chọn phương pháp Agile Scrum:  
+Linh Hoạt của Agile:  
+Agile không chỉ là một phương pháp, mà còn là một triết lý phát triển linh hoạt. Điều này giúp đáp ứng nhanh chóng với sự thay đổi trong yêu cầu và đưa sản phẩm đến tay khách hàng một cách hiệu quả và nhanh nhất có thể.  
+Scrum là Framework Phổ Biến và Linh Hoạt:  
+Scrum, là một dạng của Agile, được lựa chọn vì là framework phổ biến nhất và mang lại sự linh hoạt trong quá trình thực hiện mô hình Agile. Sự tổ chức và quản lý của Scrum đảm bảo việc triển khai dự án một cách hiệu quả.  
+Mô Hình Phát Triển Lặp Lại với Scrum  
+Scrum là mô hình phát triển lặp đi lặp lại, sử dụng chu kỳ ngắn được gọi là Sprint hoặc Iteration, thường kéo dài 1,2 tuần. Điều này giúp tập trung vào ưu tiên hàng đầu và tạo ra sản phẩm có thể kiểm tra được ngay từng giai đoạn.  
+Quản Lý Dự Án Hiệu Quả:  
+Agile Scrum không chỉ đảm bảo sự linh hoạt trong phát triển mà còn mang lại quản lý dự án hiệu quả. Việc sử dụng Scrum giúp tối ưu hóa quá trình làm việc và giảm thiểu rủi ro trong dự án. 
+Sơ đồ phân rã chức năng:  
+  
+  
+Hình 1 : Sơ đồ phân rã chức năng 
+  
+1.4. Phân tích và đặc tả nghiệp vụ  
+1.4.1. Yêu cầu người dùng  
+Các tác nhân của hệ thống:  
+Khách hàng chưa có tài khoản: Có chức năng đăng ký, đăng nhập, tìm kiếm, xem chi tiết sản phẩm, liên hệ, xem các chương trình khuyến mãi.  
+Khách hàng đã có tài khoản: Có các chức năng của khách hàng chưa có tài khoản và thêm các chức năng sau: đăng xuất, xem và sửa thông tin cá nhân, xem giỏ hàng, thêm và xóa sản phẩm, đặt hàng, xem thông tin hóa đơn và theo dõi đơn hàng.  
+  Admin: Là thành viên quản trị hệ thống, có các quyền và chức năng của khách hàng đã có tài khoản và thêm các chức năng sau: xem trạng thái sản phẩm, quản lý chi tiết đơn hàng, quản lý khách hàng, quản lý sản phẩm, quản lý khuyến mãi và thống kê.  
+1.4.1.1. Yêu cầu đối với khách hàng chưa có tài khoản  
+Đăng ký tài khoản: Khách hàng tạo một tài khoản trên trang web bằng cách cung cấp các thông tin cá nhân như tên, địa chỉ, số điện thoại.   
+Tìm kiếm sản phẩm: Khách hàng có thể tìm kiếm theo môn học, lớp học và tên sách.  
+Xem thông tin sản phẩm chi tiết: Khách hàng nắm được các thông tin về sản phẩm như: giá cả, tác giả, nhà xuất bản, năm xuất bản.  
+Liên hệ: Trang liên hệ là một phương thức chăm  sóc khách hàng, nhận các thắc mắc từ khách hàng và đưa ra cách giải quyết.  
+Xem chương trình khuyến mãi: Khách hàng có thể theo dõi được các chương trình khuyến mãi của cửa hàng từ trang chủ.  
+1.4.1.2. Yêu cầu đối với khách hàng đã có tài khoản  
+ Khách hàng đã có tài khoản có các yêu cầu như khách hàng chưa có tài khoản và thêm những yêu cầu sau:   
+− Đăng nhập vào hệ thống: Khách hàng sử dụng tài khoản đã đăng ký trước đó để đăng nhập vào website.  
+− Đăng xuất: Giúp bảo mật thông tin khách hàng sau mỗi lần sử dụng. Click “Đăng xuất”, hệ thống sẽ chuyển về giao diện trang chủ và xóa các thông tin đăng nhập của người dùng.  
+− Quản lý thông tin cá nhân: Người dùng có thể xem và sửa thông tin cá nhân.  
+− Quản lý giỏ hàng: Hệ thống cung cấp giao diện quản lý giỏ hàng với các chức năng sau:  
++ Thêm vào giỏ hàng: Người dùng được phép thêm mới các sản phẩm.  
++ Xem và cập nhật giỏ hàng: Khách hàng xem những sản phẩm có trong giỏ hàng bao gồm các thông tin chi tiết về sản phẩm. Hệ thống cho phép khách hàng cập nhật số lượng sản phẩm đã chọn  hoặc xóa sản phẩm khoản giỏ hàng.  
++ Tính tổng giá trị đơn hàng: Hệ thống tự tống tính tổng tiền sản phẩm mà khách hàng đã chọn và sẽ áp dụng các chương trình khuyến mãi (nếu có).  
++ Áp dụng mã giảm giá hoặc khuyến mãi: Khách hàng có thể nhập mã giảm giá hoặc áp dụng các chương trình có sẵn.  
++ Trang thanh toán: Tại đây, khách hàng sẽ chọn phương thức thanh toán, cung cấp thông tin nhận hàng và xem lại toàn bộ thông tin đơn hàng trước khi xác nhận mua.  
+− Quản lý đơn hàng: Hệ thống lưu trữ toàn bộ lịch sử mua hàng và khách hàng có thể xem được điều này. Khách hàng cũng có thể theo dõi các đơn hàng mà mình đã đặt và đang chờ vận chuyển.  
+− Đặt hàng: Sau khi khách hàng xác nhận thanh toán, chọn phương thức thanh toán và nhập đầy đủ thông tin nhận hàng, hệ thống sẽ tổng hợp số sản phẩm khách hàng mua, số tiền khách phải trả và áp dụng chương trình khuyến mãi hoặc mã giảm giá (nếu có) khách chọn. Click “Đặt hàng” để tạo đơn thành công và khách hàng biết được thông tin chi tiết về đơn hàng và theo dõi đơn hàng từ lúc đặt hàng đến lúc nhận hàng.  
+1.4.2. Yêu cần hệ thống  
+STT  
+Chức năng chính  
+Ý nghĩa  
+Đối tượng  
+1  
+Đăng ký tài khoản  
+Người dùng đăng ký tài khoản để thực hiện các chức năng khác  
+Khách hàng chưa có tài khoản  
+2  
+Đăng nhập  
+Sử dụng tài khoản đã đăng ký để đăng nhập  
+Khách hàng đã có tài khoản  
+3  
+Đăng xuất  
+Sau khi kết thúc công việc, người dùng đăng xuất để thoát khỏi tài khoản  
+Khách hàng đã có tài khoản  
+4  
+Xem thông tin sản phẩm  
+Trang web hiện đầy đủ các sản phẩm và khách hàng được xem chi tiết từng sản phẩm 
+Khách hàng chưa/đã có tài khoản  
+5  
+Thêm vào giỏ hàng  
+Người dùng thêm các sản phẩm muốn mua vào giỏ hàng  
+Khách hàng đã có tài khoản  
+6  
+Đặt hàng  
+Sau khi chọn sản phẩm và chọn hình thức thanh toán, khách hàng ấn “Đặt hàng” để tạo đơn hàng thành công  
+Khách hàng đã có tài khoản  
+7  
+Quản lý khách hàng  
+Quản lý thông tin khách hàng và các đơn hàng liên quan  
+Admin  
+8  
+Chăm sóc khách hàng  
+Hỗ trợ khách hàng trước, trong và sau khi mua hàng  
+Admin  
+9  
+Quản lý đơn hàng  
+Theo dõi và cập nhật trạng thái đơn hàng  
+Admin  
+10  
+Quản lý sản phẩm   
+Quản lý thông tin sản phẩm chi tiết  
+Admin  
+   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+PHẦN 3: THIẾT KẾ  
+3.1. Sơ đồ Entity-Relationship Diagram  
+  
+Hình 2. Sơ đồ ERD  
+3.2. Sơ đồ Class Diagram  
+  
+Hình 3. Sơ đồ Class Diagram  
+3.3. Sơ đồ Activity  
+3.3.1. Activity Đăng ký  
+  
+Hình 4. Sơ đồ Activity Đăng ký  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+3.3.2. Activity Đăng nhập  
+  
+  
+    
+3.3.3. Activity Lấy lại mật khẩu  
+  
+Hình 5. Sơ đồ Activity Lấy lại mật khẩu  
+  
+3.3.4. Activity Tìm kiếm sản phẩm  
+  
+Hình 6. Tìm kiếm sản phẩm  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+3.3.5. Activity Mua sản phẩm  
+  
+Hình 7. Sơ đồ Activity Mua sản phẩm  
+    
+3.3.6. Activity Thêm mới sản phẩm  
+  
+Hình 8. Sơ đồ Activity Thêm mới sản phẩm  
+    
+3.3.7. Activity Cập nhật thông tin sản phẩm  
+  
+Hình 9. Sơ đồ Acivity Cập nhật thông tin sản phẩm  
+  
+  
+  
+    
+3.3.8. Activity Thay đổi trạng thái sản phẩm  
+   
+Hình 10. Sơ đồ Activity Trạng thái sản phẩm  
+    
+3.3.9. Activity Xử lý đơn hàng chờ từ hệ thống  
+  
+Hình 11. Sơ đồ Activity Xử lý đơn hàng chờ từ hệ thống  
+    
+3.3.10. Activity Đơn hàng chờ giao hàng từ hệ thống  
+  
+Hình 12.Sơ đồ Activity Đơn hàng chờ giao hàng từ hệ thống  
+    
+3.3.11. Activity Thêm nhân viên mới  
+  
+  
+Hình 12. Sơ đồ Activity Thêm mới nhân viên   
+  
+  
+    
+3.3.12. Activity Cập nhật thông tin nhân viên  
+  
+Hình 13. Sơ đồ Activity Cập nhật thông tin nhân viên  
+  
+  
+  
+  
+3.3.13. Activity Thay đổi thông tin nhân viên  
+  
+  
+Hình 14. Sơ đồ Activity  Thay đổi thông tin nhân viên 
+3.4. Vẽ sơ đồ Use Case  
+  
+Bảng giải thích ký hiệu của mô hình use case  
+  
+STT  
+  
+Ký Hiệu  
+  
+Ý Nghĩa  
+  
+  
+1  
+  
+ 
+Đây là ký hiệu đại diện cho các chức năng và cách người dùng sử lý sẽ xử lý hệ thống. Nó được sử dụng cho các chức năng riêng biệt của một hệ thống.  
+  
+2  
+  
+ 
+Đây là một thực thể tương tác với hệ thống  
+  
+  
+3  
+  
+  
+ 
+Đây là mũi tên chỉ định chức năng này bào gồm chức năng khác  
+ 
+4  
+    
+  
+Đây là mũi tên biểu diễn mối quan hệ mở rộng giữa các Use Case với nhau , không bắt buộc (có thể có hoặc không) giữa các Use Case với nhau .  
+  
+5  
+  
+  
+Đây là biểu tượng của sự kế thừa. Tức là còn có thể kế thừa hết các thuộc tính của cha.  
+  
+Bảng 1. Ký hiệu  mô hình Use Case 
+3.4.1. Sơ đồ Use Case tổng quát  
+  
+    
+Hình 15. Sơ đồ Use Case tổng quát  
+  
+    
+3.4.2. Sơ đồ Use Case đăng ký  
+  
+  
+  
+  
+Hình 16. Sơ đồ Use Case Đăng ký  
+  
+Mã UC  
+UC-US1  
+Tên UseCase  
+Đăng ký  
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng tạp một tài khoản mới để đăng nhập vào hệ thống  
+Luồng chạy  
+Khách hàng và trang chủ hệ thống  
+Chọn “Đăng ký tài khoản” và điền đầy đủ các thông tin hệ thống đưa ra:  
+Nếu khách hàng nhập đúng các yêu cầu: Hệ thống đưa ra thông báo thành công  
+Nếu khách hàng nhập sai: Hệ thống yêu cầu khách hàng kiểm tra và nhập lại các thông tin  
+Khách hàng tạo tài khoản mới thành công  
+Khách hàng đăng nhập và hệ thống  
+Lưu ý  
+  
+  
+3.4.3. Sơ đồ Use Case Đăng nhập  
+  
+Hình 17. Sơ đồ Use Case Đăng nhập  
+Mã UC  
+UC-US2  
+Tên UseCase  
+Đăng Nhập  
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng đăng nhập vào hệ thống và tiến hành các hoạt động  
+Luồng chạy  
+Khách hàng dùng tài khoản và mật khẩu để vào hệ thống  
+Hệ thống kiểm tra thông tin khách hàng:  
+Nhập đúng: Khách hàng đăng nhập và hệ thống thành công  
+Nhập sai: Hệ thống thông báo, yêu cầu khách hàng kiểm tra và nhập lại thông tin  
+3. Khách hàng thực hiện các hoạt động mua sách  
+Lưu ý  
+  
+  
+    
+3.4.4. Sơ đồ Use Case Mua sản phẩm  
+  
+  
+Hình 18. Sơ đồ Use Case Mua sản phẩm  
+Mã UC  
+UC-US3  
+Tên UseCase  
+Mua sản phẩm   
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng đặt mua sản phẩm trên website  
+Luồng chạy  
+Khách hàng chọn sản phẩm cần mua  
+Khách hàng xem lại giỏ hàng, chỉnh sửa số lượng nếu cấn  
+Khách hàng nhập thông tin giao hàng (tên, địa chỉ, số điện thoại)  
+Khách hàng chọn phương thức thanh toán  
+Hệ thống kiểm tra thông tin đơn hàng và xử lý thanh toán  
+Hệ thống tạo đơn hàng và thông báo đặt hàng thành công  
+Luồng  thay thế  
+Nếu thanh toán online không thành công:  
+Hệ thống hiển thị thông báo lỗi thanh toán  
+Khách hàng quay lại bước 4 để chọn lại phương thức thanh toán Sản phẩm trong giỏ không đủ tồn kho:  
+1. Nếu sản phẩm trong giỏ hàng đã hết hoặc thiếu số lượng khi khách hàng đặt hàng, hệ thống báo lỗi và yêu cầu điều chỉnh lại giỏ hàng trước khi đặt  
+Không đủ thông tin giao hàng:  
+1. Nếu khách hàng chưa điền đủ thông tin giao hàng, hệ thống sẽ nhắc nhở và yêu cầu khách hàng nhập thông tin trước khi tiếp 
+tục   
+  
+3.4.5. Sơ đồ Use Case Khách hàng quản lý giỏ hàng cá nhân  
+  
+Hình 19. Sơ đồ Use Case quản lý giỏ hàng cá nhân  
+Mã UC  
+UC-US4  
+Tên UseCase  
+Quản lý giỏ hàng cá nhân  
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng thực hiện các thao tác quản lý giỏ hàng của mình trên hệ thống  
+Luồng chạy  
+Khách hàng nhấn và giỏ hàng:  
+Hệ thống hiển thị trang giỏ hàng cá nhân  
+Khách hàng chọn một trong các thao tác:  
+Xem giỏ hàng  
+Thêm sản phẩm vào giỏ:  
+Khách hàng chọn sản phẩm và số lượng  
+Hệ thống kiểm tra tồn kho  
+Nếu đủ số lượng: Thêm giỏ hàng thành công •  Nếu không đủ: Thông báo hết hàng  
+Xóa sản phẩm khỏi giỏ hàng:  
+ 
+Khách hàng chọn sản phẩm cần xóa  
+Hệ thống thông báo xác nhận  
+Hệ thống cập nhật giỏ hàng  
+d. Cập nhật số lượng sản phẩm:  
+Khách hàng thay đổi số lượng sản phẩm: có thể tăng hoặc giảm  
+Hệ thống kiểm tra tồn kho  
+e. Đặt hàng:  
+ •  Khách hàng chọn sản phẩm và “Đặt hàng”  
+4.  Hệ thống cập nhật và hiển thị giỏ hàng mới  
+Luồng thay 
+thế  
+  
+  
+  
+3.4.6. Sơ đồ Use Case Khách hàng quản lý thông tin cá nhân  
+  
+Hình 20. Sơ đồ Use Case Khách hàng quản lý thông tin cá nhân  
+Mã UC  
+UC-US5  
+Tên UseCase  
+Quản lý thông tin cá nhân  
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng xem và cập nhật thông tin cá nhân trong hệ thống  
+
+Luồng chạy  
+Khách hàng chọn thông tin cá nhân  
+Hệ thống hiển thị trang thông tin cá nhân của khách hàng  
+Khách hàng chọn một trong các chức năng sau:  
+a.  Xem thông tin cá nhân: Hệ thống hiển thị đầy đủ các thông tin: họ tên, địa chỉ, số điện thoại, email và các thông tin liên quan khác b. 
+ Cập nhật thông tin cá nhân:   
+Khách hàng chọn thông tin cần cập nhật mới  
+Khách hàng cập nhật thông tin mới  
+Hệ thống kiểm tra tính hợp lệ của thông tin:  
+Hợp lệ: Hệ thống lưu thông tin mới  
+Không hợp lệ: Hệ thống báo lỗi  
+Luồng  thay thế  
+1. Thông tin không hợp lệ:   
+a. Số điện thoại/email không đúng định dạng:  
+Hiển thị thông báo “Số điện thoại/ Email không hợp lệ”  
+Khách hàng nhập lại số điện thoại/ email  
+b. Lỗi hệ thống: Không thể kết nối database:  
+Hệ thống hiển thị thông báo “Không thể cập nhật thông tin, vui lòng thử lại sau”  
+Quay lại hồ sơ cá nhân  
+Thông tin chưa được cập nhật  
+c. Khách hàng chọn Hủy khi hệ thống đang cập nhật:  
+• Hệ thống hủy các thay đổi đang cập nhật  • Quay lại trang thông tin cá nhân  
+d. Các trường bắt buộc bị bỏ trống:  
+Hệ thống thông báo “Vui lòng điền đầy đủ thông tin bắt buộc”  
+Đánh dấu các trường thông tin bắt buộc  
+Khách hàng điền bổ sung thông tin   
+Hệ thống cập nhật thông tin mới  
+  
+  
+3.4.7. Sơ đồ Use Case Khách hàng quản lý đơn hàng  
+  
+Hình 21. Sơ đồ Use Case Khách ahfng quản lý đơn hàng  
+Mã UC  
+UC-US6  
+Tên UseCase  
+Quản lý đơn hàng  
+  
+  
+Tác nhân  
+Khách hàng  
+Mô tả  
+Cho phép khách hàng thực hiện các thao tác liên quan đến đơn hàng như đặt hàng mới, xem, cập nhật và xóa đơn hàng  
+Luồng chạy  
+Hệ thống hiển thị trang quản lý đơn hàng  
+Khách hàng chọn một trong các chức năng:   
+Đặt hàng: Chuyển sang use case “Đặt hàng”  
+Xem đơn hàng: Hiển thị đầy đủ danh sách chi tiết các đơn hàng  
+Xóa đơn hàng: Xóa đơn hàng chưa xử lý  
+Cập nhật đơn hàng: Cập nhật thông tin cho đơn hàng xử lý  
+3.  Hệ thống thực hiện chức năng được chọn  
+Luồng  thay thế  
+  
+  
+    
+3.4.8. Sơ đồ Use Case Quản lý Khách hàng  
+  
+Hình 22. Sơ đồ Use Case quả lý khách hàng  
+Mã UC  
+UC-AD1  
+Tên Use Case  
+Quản lý khách hàng  
+  
+  
+Tác nhân  
+Admin  
+Mô tả  
+Cho phép người Admin quản lý thông tin khách hàng: Thông tin cá nhân, thông tin hồ sơ,..  
+Luồng chạy  
+Admin truy cập hệ thống  
+Chọn chức năng “Quản lý khách hàng”  
+Hệ yhoosng hiển thị danh sách khách hàng  
+Admin có thể cập nhật thông tin khách hàng  
+Lưu ý  
+  
+3.4.9. Sơ đồ Use Case Quản lý sản phẩm  
+  
+Hình 23. Sơ đồ Use Case Quản lý sản phẩm   
+Mã UC  
+UC-AD2  
+Tên UseCase  
+Quản lý sản phẩm  
+  
+  
+Tác nhân  
+Admin  
+Mô tả  
+Admin quản lý danh sách, thông tin chi tiết sản phẩm  
+Luồng chạy  
+Admin đăng nhập hệ thống  
+Admin truy cập trang quản lý sản phẩm  
+Admin quản lý:  
+Tạo mới sản phẩm: Thêm thông tin chi tiết sản phẩm mới  
+Chỉnh sửa sản phẩm hiện có: Thông tin sản phẩm, danh mục, xuất xứ, tình trạng  
+Chuyển trạng thái sản phẩm  
+Lọc, tìm kiếm qua nhiều tiêu chí  
+Lưu ý  
+Thông tin sản phẩm rõ ràng, chính xác, giá cả hợp lý   
+3.4.10. Sơ đồ Use Case Thống kê  
+  
+Hình 24. Sơ đồ Use Case Thống kê  
+  
+Mã UC  
+UC-AD3  
+Tên UseCase  
+Thống kê  
+  
+  
+Tác nhân  
+Admin  
+Mô tả  
+Admin đăng nhập vào hệ thống thống kê bằng tài khoản và mật khẩu  
+Luồng chạy  
+Admin đăng nhập vào hệ thống  
+Admin truy cập trang thống kê  
+Admin chọn khoảng ngày để thống kê doanh thu, doanh số,..  
+Luồng thay 
+thế  
+Dữ liệu thống kê được cập nhật thường xuyên và chính xác  
+  
+PHẦN 4: TỔNG KẾT  
+4.1. Thời gian phát triển dự án   
+Dự án diễn ra theo đúng kế hoạch đã lập nên ở gantt chart  
+4.2. Kết luận cho dự án  
+  Các thành quả đạt được:  
+− Giao diện thân thiện, dễ sử dụng  
+− Tính năng tìm kiếm và lọc thông minh giúp người dùng dễ dàng tìm kiếm  
+− Hệ thống tích hợp nhiều phương thức thanh toán đảm bảo an toàn và tiện lợi cho người mua  
+− Phía admin quản lý đơn hàng hiệu quả: có thể theo dõi tình trạng đơn hàng, quản lý kho sách và cập nhật thông tin một cách dễ dàng Những thách thức trong quá trình thực hiện:   
+− Việc tối ưu hóa hiệu suất website để đảm bảo tải nhanh trên mọi thiết bị là một thách thức lớn trong suốt quá trình phát triển  
+− Đảm bảo tính bảo mật: Với tiệc thu thập thông tin thanh toán của khách hàng, bảo mật dữ liệu luôn là một ưu tiên hàng đầu  
+4.3. Hướng phát triển trong tương lai  
+− Ngắn hạn:   
+Tối ưu hóa tốc độ tải trang o Tăng cường quảng bá trên các kênh mạng xã hội − Dài hạn:  
+Mở rộng danh mục sản phẩm o Xây dựng cộng đồng người dùng o Phát triển ứng dụng di động  
+  
+    
+PHẦN 5: PHỤ LỤC  
+ Link github:  
+BE:https://github.com/ducanh213/ebookserver 
+FE: https://github.com/ducanh213/ebook   
+ 

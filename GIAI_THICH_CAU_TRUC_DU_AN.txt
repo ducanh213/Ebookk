@@ -1,0 +1,67 @@
+================================================================================
+TÀI LIỆU GIẢI THÍCH CHI TIẾT CẤU TRÚC DỰ ÁN (FRONTEND & BACKEND)
+================================================================================
+
+Tài liệu này giải thích cách tổ chức mã nguồn của dự án Ebook để bạn dễ dàng tra cứu, nắm bắt cốt lõi của hệ thống và biết chính xác "muốn sửa gì thì tìm ở đâu".
+
+Dự án được chia làm 2 phần hoàn toàn độc lập nhưng giao tiếp chặt chẽ với nhau: Frontend (React) và Backend (Python/Flask).
+
+--------------------------------------------------------------------------------
+PHẦN 1: FRONTEND (THƯ MỤC frontendebook)
+--------------------------------------------------------------------------------
+Frontend là "Bề nổi" (Giao diện). Toàn bộ dự án Frontend có 2 phần chính:
+
+1. Các phần bắt buộc của hệ thống (nằm ngoài cùng):
+- `package.json`: Danh sách các thư viện cần thiết (React, Axios, Router...) và định nghĩa các lệnh chạy (npm start). Máy tính dựa vào đây để tải thư mục `node_modules`.
+- `public/index.html`: Khung HTML duy nhất của dự án. Mọi giao diện bạn viết ra đều được nhét vào đây để hiển thị.
+
+2. Thư mục `src` (Trái tim của Frontend):
+Đây là nơi bạn dành 99% thời gian để code. Nó chứa toàn bộ logic, giao diện và cách ứng dụng hoạt động.
+
+Chi tiết các thư mục bên trong `src`:
+- `Api/`: Nơi chứa toàn bộ logic gọi dữ liệu từ Backend. (Giải thích chi tiết ở phần dưới).
+- `Auth/`: Chứa giao diện và logic của riêng trang Đăng nhập (Login) và Đăng ký (Register).
+- `Components/`: Chứa các "mảnh ghép" giao diện có thể tái sử dụng. Chia làm Admin (Header, Sidebar...) và User (Footer, Card Sản phẩm...).
+- `Pages/`: Nơi lắp ráp các Components lại thành một trang hoàn chỉnh (như trang Chủ, trang Giỏ hàng, trang Quản lý Sách...).
+- `Routers/`: Quản lý điều hướng (chuyển trang). Khi gõ URL `/dang-nhap` thì sẽ mở Component nào.
+- `Redux/`: Kho lưu trữ trạng thái toàn cục (ví dụ: thông tin user đang đăng nhập, số lượng sách trong giỏ hàng) để dùng chung ở mọi nơi.
+- `Style/` & `Asset/`: Chứa file màu sắc CSS/SCSS (theme) và hình ảnh tĩnh, font chữ.
+
+* Về các API trong thư mục `src/Api`:
+API đóng vai trò như "người bồi bàn" mang yêu cầu từ Frontend vào Backend xử lý.
+Các file này có đuôi `.jsx` (JavaScript XML - đặc sản của React, mặc dù trong này chỉ chứa logic JS thuần).
+Danh sách các file API:
+- `apiClient.jsx`: File cấu hình gốc, chứa địa chỉ máy chủ (Base URL).
+- `apiManageUser.jsx`: Quản lý tài khoản (Đăng nhập, Đăng ký, Lấy danh sách).
+- `apiManageBook.jsx`: Quản lý kho sách (Thêm/Sửa/Xóa/Lấy danh sách sách).
+- `apiManageCart.jsx`: Quản lý giỏ hàng (Thêm sách vào giỏ, xóa khỏi giỏ).
+- `apiManageOrder.jsx`: Quản lý chốt đơn và lịch sử mua hàng.
+- `apiHomeAdmin.jsx`: Lấy dữ liệu thống kê (Doanh thu, số lượng) cho bảng điều khiển Admin.
+- `apiPaymentByZaloPay.jsx`: Tích hợp thanh toán online.
+- `apiSendMail.jsx`: Gọi lệnh gửi email thông báo tự động.
+
+
+--------------------------------------------------------------------------------
+PHẦN 2: BACKEND (THƯ MỤC backendebook)
+--------------------------------------------------------------------------------
+Backend là "Bề chìm" (Xử lý ngầm & CSDL). Code được viết bằng Python.
+
+1. Các phần thiết lập môi trường (nằm ngoài cùng):
+- `run.py`: "Chìa khóa" khởi động. Nó chỉ có nhiệm vụ nạp thư mục `app` và bật server.
+- `requirements.txt`: Danh sách các thư viện Python cần dùng (Flask, SQLAlchemy...).
+- `vercel.json`: Cấu hình để đưa Backend này lên nền tảng đám mây Vercel.
+
+2. Thư mục `app` (Bộ não của Backend):
+Nếu mở `run.py` là bật máy, thì `app` chính là cái động cơ xử lý mọi dữ liệu.
+
+Chi tiết các file `.py` (Python) bên trong thư mục `app`:
+- `__init__.py` (Khởi tạo): Báo cho máy tính biết đây là một ứng dụng. Nó kết nối Database, bật bảo mật CORS, và cấu hình thư điện tử.
+- `models.py` (Khuôn đúc Database): Cực kỳ quan trọng! Nó biến các dòng code Python thành các Bảng trong CSDL (SQL). Nó định nghĩa bảng Users có những cột gì, bảng Books có cột gì. Đây là bản thiết kế của Database.
+- `routes.py` (Bộ định tuyến / Logic cốt lõi): Đây là "nhà bếp" - nơi tiếp nhận yêu cầu từ API của Frontend. Ví dụ khi Frontend gọi lệnh Thêm sách, `routes.py` sẽ tiếp nhận, kiểm tra dữ liệu, gọi `models.py` để nhét xuống ổ cứng, và trả lời "Thành công".
+- `db_init.py` (Tạo DB tự động): Một đoạn script nhỏ dùng để tự động sinh ra file `ebook.db` dựa theo bản vẽ của `models.py` khi dự án được chạy trên một máy tính mới hoàn toàn.
+
+================================================================================
+KẾT LUẬN:
+- FRONTEND: Chỉnh giao diện, màu sắc, form nhập liệu -> Mở thư mục `frontendebook/src`
+- BACKEND: Chỉnh sửa thuật toán, thêm bảng CSDL, lưu trữ -> Mở thư mục `backendebook/app`
+================================================================================
