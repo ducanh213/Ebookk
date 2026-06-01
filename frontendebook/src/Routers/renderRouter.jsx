@@ -1,0 +1,100 @@
+import { Route, Routes } from "react-router-dom";
+import Home from "../Pages/User/Home/home";
+import { ROUTER } from "./router";
+import MasterLayout from "../Pages/User/Home/MasterLayout/masterLayout";
+import LoginPage from "../Auth/Login/login";
+import { Profile } from "../Pages/User/Profile/profile";
+import RegisterPage from "../Auth/Register/register";
+import { Shop } from "../Pages/User/Shop/shop";
+import BookDetails from "../Pages/User/Product/product";
+import { CartPage } from "../Pages/User/Cart/cart";
+import Orders from "../Pages/User/Order/order";
+import AdminProduct from "../Pages/Admin/product/AdminProduct";
+import AdminStatistics from "../Pages/Admin/statistics/AdminStatistics";
+import AdminLayout from "../Components/Admin/layout/AdminLayout";
+import AdminUser from "../Pages/Admin/user/AdminUser";
+import AdminOrder from "../Pages/Admin/order/AdminOrder";
+import { AdminHome } from "../Pages/Admin/Home/admin";
+import NotFound from "../Components/NotFound";
+import Payment from "../Components/User/Payment/payment";
+
+
+const RenderRouter = () => {
+    // route user
+    const userRoutes = [
+        { path: ROUTER.USER.HOME, Component: <Home/> },
+        { path: ROUTER.USER.LOGIN, Component: <LoginPage /> },
+        { path: ROUTER.USER.REGISTER, Component: <RegisterPage /> },
+        { path: ROUTER.USER.PROFILE, Component: <Profile /> },
+        { path: ROUTER.USER.PRODUCTS, Component: <Shop /> },
+        { path: ROUTER.USER.SHOPCART, Component: <CartPage /> },
+        { path: ROUTER.USER.ORDERS, Component: <Orders /> },
+        { path: ROUTER.USER.PRODUCTDETAIL, Component: <BookDetails /> },
+        { path: ROUTER.USER.PAYMENT, Component: <Payment /> },
+        { path: "*", Component: <NotFound /> },
+    ];
+
+    // route admin
+    const adminRoutes = [
+        { path: ROUTER.ADMIN.HOME, Component: <AdminHome /> },
+        { path: ROUTER.ADMIN.PRODUCT, Component: <AdminProduct /> },
+        { path: ROUTER.ADMIN.ORDER, Component: <AdminOrder /> },
+        { path: ROUTER.ADMIN.STATISTICS, Component: <AdminStatistics /> },
+        { path: ROUTER.ADMIN.USER, Component: <AdminUser/>},
+    ];
+
+    return (
+        <Routes>
+            {/* Render User Routes inside MasterLayout */}
+            <Route element={<MasterLayout />}>
+                {userRoutes.map((route, index) => {
+                    if (
+                        route.Component.type === LoginPage ||
+                        route.Component.type === RegisterPage ||
+                        route.Component.type === NotFound
+                    ) {
+                        return null;
+                    }
+                    return (
+                        <Route
+                            key={`user-${index}`}
+                            path={route.path}
+                            element={route.Component}
+                        />
+                    );
+                })}
+            </Route>
+
+            {/* Routes WITHOUT Layout (Login, Register, 404) */}
+            {userRoutes.map((route, index) => {
+                if (
+                    route.Component.type === LoginPage ||
+                    route.Component.type === RegisterPage ||
+                    route.Component.type === NotFound
+                ) {
+                    return (
+                        <Route
+                            key={`no-layout-${index}`}
+                            path={route.path}
+                            element={route.Component}
+                        />
+                    );
+                }
+                return null;
+            })}
+
+            {/* Render Admin Routes inside AdminLayout */}
+            <Route element={<AdminLayout />}>
+                {adminRoutes.map((route, index) => (
+                    <Route
+                        key={`admin-${index}`}
+                        path={route.path}
+                        element={route.Component}
+                    />
+                ))}
+            </Route>
+        </Routes>
+    );
+};
+
+export default RenderRouter;
